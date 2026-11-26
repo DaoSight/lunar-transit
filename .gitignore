@@ -1,0 +1,8 @@
+# 构建中间产物与 Android SDK（体积大、可重建）
+.build/
+
+# WorkBuddy 项目数据
+.workbuddy/
+
+# 签名附属文件
+*.apk.idsig
