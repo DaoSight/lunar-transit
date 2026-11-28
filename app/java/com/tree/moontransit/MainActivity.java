@@ -143,24 +143,29 @@ public class MainActivity extends Activity {
         bar.addView(query);
         root.addView(bar);
 
-        // 经度操作行
+        // 操作行：三按钮等宽均分，避免小屏溢出
         LinearLayout tools = new LinearLayout(this);
         tools.setOrientation(LinearLayout.HORIZONTAL);
         tools.setPadding(0, dp(10), 0, 0);
-        Button setLon = button("设置经度", "#546E7A", dp(110));
+        Button setLon = button("设置经度", "#546E7A", 0);
         setLon.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { showLonDialog(); }
         });
-        tools.addView(setLon);
-        Button locate = button("重新定位", "#546E7A", dp(110));
-        LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(dp(110),
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp2.setMarginStart(dp(8));
-        locate.setLayoutParams(lp2);
+        tools.addView(setLon, equalCol(0));
+        Button locate = button("重新定位", "#546E7A", 0);
         locate.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { requestLocation(); }
         });
-        tools.addView(locate);
+        tools.addView(locate, equalCol(1));
+        Button today = button("查询今天", "#2E6FA7", 0);
+        today.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                LocalDate t = LocalDate.now(BJT);
+                dateInput.setText(t.toString());
+                render(t);
+            }
+        });
+        tools.addView(today, equalCol(2));
         root.addView(tools);
 
         ScrollView scroll = new ScrollView(this);
@@ -172,6 +177,14 @@ public class MainActivity extends Activity {
         scroll.addView(cards);
         root.addView(scroll);
         return root;
+    }
+
+    /** 操作行按钮：等宽三列，列间留 8dp。 */
+    private LinearLayout.LayoutParams equalCol(int index) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        if (index > 0) p.setMarginStart(dp(8));
+        return p;
     }
 
     private Button button(String text, String color, int width) {
